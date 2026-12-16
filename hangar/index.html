@@ -1,129 +1,151 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StudMech Hangar — 3D Operations</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudMech World — open hangar</title>
 <style>
-  html,body{margin:0;height:100%;background:#0b0b0c;color:var(--foreground,#e8e6e1);font-family:var(--app-font,ui-sans-serif,system-ui);overflow:hidden}
-  #stage{position:fixed;inset:0}
-  .hud{position:fixed;z-index:5;font-size:12px;letter-spacing:.06em}
-  #topbar{top:0;left:0;right:0;display:flex;gap:18px;align-items:center;padding:10px 16px;background:linear-gradient(#0b0b0cee,#0b0b0c00);text-transform:uppercase}
-  #topbar b{color:var(--pink,#ffb000);letter-spacing:.15em}
-  #topbar .lamp{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
-  #panel{right:14px;top:52px;width:300px;max-height:62vh;overflow:auto;background:#101013e8;border:1px solid #2a2a2e;border-radius:10px;padding:14px;display:none}
-  #panel h3{margin:0 0 6px;color:#ffb000;font-size:14px;letter-spacing:.1em}
-  #panel .row{border-bottom:1px solid #232326;padding:7px 0;display:flex;justify-content:space-between;gap:8px}
-  #panel .k{color:#8a8a90;text-transform:uppercase;font-size:10px;letter-spacing:.12em}
-  #panel .tag{padding:1px 8px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.1em}
-  .tag.live{background:#10331f;color:#4ade80}.tag.locked{background:#332014;color:#eab308}.tag.pilot{background:#1b2440;color:#7aa2ff}
-  #panel p{font-size:12px;color:#a9a9ae;line-height:1.5;margin:6px 0}
-  #panel .fic{color:#b265ff;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
-  #tasks{left:14px;top:52px;width:280px;background:#101013e8;border:1px solid #2a2a2e;border-radius:10px;padding:12px}
-  #tasks h3{margin:0 0 8px;color:#ffb000;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-  .task{font-size:11px;color:#c9c9ce;padding:5px 0;border-top:1px solid #232326}
-  .task b{color:#e8e6e1} .task i{color:#6f6f76;font-style:normal;font-size:10px}
-  #legend{bottom:14px;left:14px;color:#6f6f76;font-size:10px;line-height:1.6}
-  #legend span{color:#c9c9ce}
-  .badge{position:fixed;top:10px;left:16px;font-size:10px;color:#6f6f76;letter-spacing:.2em;text-transform:uppercase}
-</style>
-</head>
-<body>
+ html,body{margin:0;height:100%;background:#0b0b0c;color:#e8e6e1;font-family:var(--app-font,ui-sans-serif,system-ui);overflow:hidden}
+ #stage{position:fixed;inset:0}
+ .hud{position:fixed;z-index:5;font-size:12px;letter-spacing:.06em}
+ #topbar{top:0;left:0;right:0;display:flex;gap:16px;align-items:center;padding:10px 16px;background:linear-gradient(#0b0b0cee,#0b0b0c00);text-transform:uppercase}
+ #topbar b{color:#ffb000;letter-spacing:.15em}
+ .lamp{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80}
+ #hint{bottom:64px;left:50%;transform:translateX(-50%);background:#101013e8;border:1px solid #2a2a2e;padding:8px 14px;border-radius:8px;display:none;color:#ffb000}
+ #cross{bottom:14px;left:50%;transform:translateX(-50%);color:#6f6f76}
+ #panel{right:14px;top:52px;width:320px;max-height:62vh;overflow:auto;background:#101013e8;border:1px solid #2a2a2e;border-radius:10px;padding:14px;display:none}
+ #panel h3{margin:0 0 6px;color:#ffb000;font-size:14px;letter-spacing:.1em}
+ .row{border-bottom:1px solid #232326;padding:7px 0;display:flex;justify-content:space-between;gap:8px}
+ .k{color:#8a8a90;text-transform:uppercase;font-size:10px;letter-spacing:.12em}
+ .tag{padding:1px 8px;border-radius:99px;font-size:10px;font-weight:700;letter-spacing:.1em}
+ .live{background:#332a10;color:#ffb000}.cleared{background:#10331f;color:#4ade80}.locked{background:#332014;color:#eab308}.pilot{background:#1b2440;color:#7aa2ff}
+ #panel p{font-size:12px;color:#a9a9ae;line-height:1.5;margin:6px 0}
+ #tasks{left:14px;top:52px;width:250px;background:#101013e8;border:1px solid #2a2a2e;border-radius:10px;padding:12px}
+ #tasks h3{margin:0 0 8px;color:#ffb000;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+ .task{font-size:11px;color:#c9c9ce;padding:5px 0;border-top:1px solid #232326}
+ .task b{color:#e8e6e1}.task i{color:#6f6f76;font-style:normal;font-size:10px}
+ #legend{bottom:14px;left:14px;color:#6f6f76;font-size:10px;line-height:1.6}
+ #legend b{color:#c9c9ce}
+ .kbd{display:inline-block;border:1px solid #3a3a40;border-radius:4px;padding:0 5px;color:#c9c9ce}
+</style></head><body>
 <div id="stage"></div>
-<div class="hud" id="topbar"><span class="lamp"></span><b>STUDMECH HANGAR</b><span id="hb">bays 6 · mechs synced v3 · full register KYC-cleared 2026-12-16</span><span style="margin-left:auto"><a href="/studex-global-markets/" style="color:#8a8a90">main site ↗</a></span></div>
+<div class="hud" id="topbar"><span class="lamp"></span><b>STUDMECH WORLD</b><span style="color:#6f6f76">global markets · open hangar · v4</span><span style="margin-left:auto"><a href="/studex-global-markets/" style="color:#8a8a90">main site ↗</a></span></div>
 <div class="hud" id="tasks">
-  <h3>Task wall — SOUL.md mission</h3>
-  <div class="task"><b>Know the business</b> <i>· every mech</i><br>Learn products, people, workflows from approved sources. Cite everything.</div>
-  <div class="task"><b>Help the pilot act</b> <i>· Hermes operator</i><br>Plan → sourced answer → pilot review. Phone-readable.</div>
-  <div class="task"><b>SVHQ intake</b> <i>· Chris Peralta</i><br>Pilot 1: confirm company, pilot, workflow + first phone question.</div>
-  <div class="task"><b>Receipts</b> <i>· all work</i><br>Date, task, sources, result, reviewer → deployment vault.</div>
+ <h3>Task wall · SOUL.md</h3>
+ <div class="task"><b>Know the business</b> <i>every mech</i></div>
+ <div class="task"><b>Help the pilot act</b> <i>Hermes</i></div>
+ <div class="task"><b>SVHQ intake</b> <i>Chris Peralta</i></div>
+ <div class="task"><b>Receipts</b> <i>every task</i></div>
 </div>
 <div class="hud" id="panel"></div>
-<div class="hud" id="legend"><span>Click a bay for the mech readout.</span><br>KYC: ALL COMPANIES CLEARED BY THE HUMAN LEGAL TEAM — RECORD 2026-12-16. STATUS: REGISTER + FOUNDER RECORD. NO SECRETS. ODESSUS SCENES ARE FICTION.</div>
-
+<div class="hud" id="hint"></div>
+<div class="hud" id="cross"><span class="kbd">W A S D</span> walk · <span class="kbd">mouse</span> look · <span class="kbd">E</span> interact</div>
+<div class="hud" id="legend" style="display:none"></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const BAYS=[
- {id:"BAY 01",name:"ROBUSCA-REX",co:"Studex Global Markets",st:"live",pilot:"Tumelo",agent:"Hermes · coordinator (Robusca)",card:"cards/robusca-rex-v3b-subtle.jpg",line:"Ready-to-deploy MEC — Notion + vault kits exist; VM/Git/Drive pending provisioning."},
- {id:"BAY 02",name:"UVELKA",co:"Uvelka OS",st:"live",pilot:"Natalia",agent:"Hermes · ops",card:"cards/meat-card-3x4-v7.jpg",line:"KYC, NDA, counsel signed 26 Nov. Agriculture · distribution · women-led enterprise."},
- {id:"BAY 03",name:"AFRICABIZ",co:"Africa Biz",st:"cleared",pilot:"Tumelo",agent:"awaiting provisioning",card:"cards/global-markets-card-3x4-v5.jpg",line:"KYC CLEARED by human legal team (record 2026-12-16). Ready for provisioning: VM, Git, Drive, Hermes."},
- {id:"BAY 04",name:"KRONENDAL",co:"The Pantry 1713",st:"cleared",pilot:"Natalia",agent:"awaiting provisioning",card:"cards/kronendal-card-3x4-v2.jpg",line:"KYC CLEARED by human legal team (16 Dec 2026). Coffee-experience home — provisioning next."},
- {id:"BAY 05",name:"NTECHLAB",co:"NtechLab",st:"cleared",pilot:"—",agent:"awaiting provisioning",card:"",line:"KYC CLEARED by human legal team (16 Dec 2026). Partner track: AI/facial recognition demos."},
- {id:"BAY 06",name:"SVHQ PILOT",co:"Chris Peralta",st:"pilot",pilot:"Chris",agent:"Hermes · first intake",card:"",line:"Proposed first mech intake. One phone question: what does this business sell, who for, what next?"},
- {id:"BAY 07",name:"PHARMASYNTEZ",co:"Pharmasyntez",st:"cleared",pilot:"—",agent:"onboarding review",card:"",line:"KYC clearance reported by founder legal team (16 Dec 2026). Register entry + scope to be recorded in onboarding review."},
- {id:"BAY 08",name:"RED ARMADILLO",co:"Red Armadillo Coffee",st:"pilot",pilot:"Founder",agent:"Hermes · commerce",card:"cards/global-markets-card-3x4-v5.jpg",line:"Internal pilot — private preview only, pending audit before any company connection."},
- {id:"BAY 09",name:"ADAM SMASHER",co:"Orchestration mech",st:"live",pilot:"Founder + Robusca",agent:"Hermes · orchestrator",card:"cards/global-markets-card-3x4-v5.jpg",line:"Portfolio orchestration droid — droid roles kept separate from the company MEC."},
- {id:"BAY 10",name:"ART ENGINEERING",co:"Modular data centres",st:"cleared",pilot:"—",agent:"awaiting provisioning",card:"",line:"KYC CLEARED by human legal team (16 Dec 2026). RFQ gate first: configs, pricing, sanctions/export clearance, delivery."}
+ {id:"01",name:"ROBUSCA-REX",co:"Studex Global Markets",st:"live",pilot:"Tumelo",agent:"Hermes · coordinator",card:"cards/robusca-rex-v3b-subtle.jpg",line:"Ready-to-deploy MEC — Notion + vault kits exist; VM/Git/Drive pending provisioning."},
+ {id:"02",name:"UVELKA",co:"Uvelka OS",st:"live",pilot:"Natalia",agent:"Hermes · ops",card:"cards/meat-card-3x4-v7.jpg",line:"KYC, NDA, counsel signed 26 Nov. Agriculture · distribution · women-led enterprise."},
+ {id:"03",name:"AFRICABIZ",co:"Africa Biz",st:"cleared",pilot:"Tumelo",agent:"awaiting provisioning",card:"cards/global-markets-card-3x4-v5.jpg",line:"KYC CLEARED by human legal team (record 2026-12-16). Ready for provisioning: VM, Git, Drive, Hermes."},
+ {id:"04",name:"KRONENDAL",co:"The Pantry 1713",st:"cleared",pilot:"Natalia",agent:"awaiting provisioning",card:"cards/kronendal-card-3x4-v2.jpg",line:"KYC CLEARED (16 Dec 2026). Coffee-experience home — pantry live at /kronendal/."},
+ {id:"05",name:"NTECHLAB",co:"NtechLab",st:"cleared",pilot:"—",agent:"awaiting provisioning",card:"",line:"KYC CLEARED (16 Dec 2026). Partner track: AI/facial recognition demos."},
+ {id:"06",name:"SVHQ PILOT",co:"Chris Peralta",st:"pilot",pilot:"Chris",agent:"Hermes · first intake",card:"",line:"Proposed first mech intake. One phone question: what does this business sell, who for, what next?"},
+ {id:"07",name:"PHARMASYNTEZ",co:"Pharmasyntez",st:"cleared",pilot:"—",agent:"onboarding review",card:"",line:"KYC clearance reported by founder legal team (16 Dec 2026). Register entry + scope in onboarding review."},
+ {id:"08",name:"RED ARMADILLO",co:"Coffee commerce",st:"pilot",pilot:"Founder",agent:"Hermes · commerce",card:"cards/global-markets-card-3x4-v5.jpg",line:"Internal pilot — private preview pending audit before company connection."},
+ {id:"09",name:"ADAM SMASHER",co:"Orchestration",st:"live",pilot:"Founder + Robusca",agent:"Hermes · orchestrator",card:"cards/global-markets-card-3x4-v5.jpg",line:"Portfolio orchestration droid — separate from company MECs."},
+ {id:"10",name:"ART ENGINEERING",co:"Modular data centres",st:"cleared",pilot:"—",agent:"awaiting provisioning",card:"",line:"KYC CLEARED (16 Dec 2026). RFQ gate: configs, pricing, export clearance, delivery."}
 ];
-const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0b0c);scene.fog=new THREE.Fog(0x0b0b0c,18,60);
-const cam=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.1,200);cam.position.set(0,5.4,15);
-const rnd=new THREE.WebGLRenderer({antialias:true});rnd.setSize(innerWidth,innerHeight);rnd.setPixelRatio(devicePixelRatio);document.getElementById('stage').appendChild(rnd.domElement);
-scene.add(new THREE.AmbientLight(0x33302a,1.2));
-const amb=new THREE.PointLight(0xffb000,1.1,50);amb.position.set(-6,7,4);scene.add(amb);
-const rim=new THREE.PointLight(0xb265ff,.5,60);rim.position.set(8,6,-6);scene.add(rim);
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.MeshStandardMaterial({color:0x141416,roughness:.95}));
-floor.rotation.x=-Math.PI/2;scene.add(floor);
-const grid=new THREE.GridHelper(60,30,0x2a2a2e,0x1c1c1f);grid.position.y=.01;scene.add(grid);
-const C={live:0xffb000,locked:0x55555a,pilot:0x7aa2ff,cleared:0x4ade80};
-const meshes=[];
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0b0c);scene.fog=new THREE.Fog(0x0b0b0c,20,70);
+const cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,200);
+const rnd=new THREE.WebGLRenderer({antialias:true});rnd.setSize(innerWidth,innerHeight);rnd.setPixelRatio(devicePixelRatio);
+document.getElementById('stage').appendChild(rnd.domElement);
+scene.add(new THREE.AmbientLight(0x40382c,1.15));
+[[-14,8,10,0xffb000,.9],[12,8,-8,0xffb000,.6],[0,10,14,0xb265ff,.35]].forEach(([x,y,z,c,i])=>{const l=new THREE.PointLight(c,i,60);l.position.set(x,y,z);scene.add(l);});
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(90,70),new THREE.MeshStandardMaterial({color:0x141416,roughness:.95}));floor.rotation.x=-Math.PI/2;scene.add(floor);
+const grid=new THREE.GridHelper(90,45,0x2a2a2e,0x1b1b1e);grid.position.y=.01;scene.add(grid);
+const wallM=new THREE.MeshStandardMaterial({color:0x101013,roughness:.95});
+// hangar shell: back wall + side gantries
+const back=new THREE.Mesh(new THREE.BoxGeometry(70,10,.4),wallM);back.position.set(0,5,-14);scene.add(back);
+for(let x=-30;x<=30;x+=10){const g=new THREE.Mesh(new THREE.BoxGeometry(.5,10,.5),new THREE.MeshStandardMaterial({color:0x1a1a1e,roughness:.9}));g.position.set(x,5,-13.6);scene.add(g);}
+const gantry=new THREE.Mesh(new THREE.BoxGeometry(64,.5,.7),new THREE.MeshStandardMaterial({color:0x1f1f24,metalness:.6}));gantry.position.set(0,9.4,-13.6);scene.add(gantry);
+// crate props scattered
+for(let i=0;i<10;i++){const s=1+Math.random()*1.6;const c=new THREE.Mesh(new THREE.BoxGeometry(s,s*.7,s),new THREE.MeshStandardMaterial({color:i%2?0x18181c:0x222127,roughness:.85}));c.position.set(-16+Math.random()*32,.35,-8+Math.random()*12);c.rotation.y=Math.random()*Math.PI;scene.add(c);}
+// bay groups
+const player={pos:new THREE.Vector3(0,0,10),dir:Math.PI,speed:.085,keys:{}};
+const interactables=[];
+const C={live:0xffb000,cleared:0x4ade80,locked:0x55555a,pilot:0x7aa2ff};
+const ST={live:"LIVE",cleared:"KYC CLEARED · READY",locked:"PENDING KYC",pilot:"PILOT"};
 BAYS.forEach((b,i)=>{
-  const g=new THREE.Group();
   const col=C[b.st];
-  const body=new THREE.Mesh(new THREE.BoxGeometry(2.0,2.3,1.5),new THREE.MeshStandardMaterial({color:0x26262b,roughness:.6,metalness:.7}));
-  body.position.y=1.15;g.add(body);
-  const head=new THREE.Mesh(new THREE.BoxGeometry(1.2,.7,1.0),new THREE.MeshStandardMaterial({color:0x2f2f36,roughness:.5,metalness:.8}));
-  head.position.y=2.65;g.add(head);
-  const eye=new THREE.Mesh(new THREE.BoxGeometry(.62,.16,.05),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:b.st==='locked'?.35:.9}));
-  eye.position.set(0,2.65,.52);g.add(eye);
-  [ -0.75, 0.75 ].forEach(x=>{const arm=new THREE.Mesh(new THREE.BoxGeometry(.4,1.7,.4),new THREE.MeshStandardMaterial({color:0x202024,roughness:.7}));arm.position.set(x,1.15,0);g.add(arm);});
-  const glow=new THREE.PointLight(col,b.st==='locked'?.4:1.1,7);glow.position.set(0,2.7,1);g.add(glow);
-  const row = i<4?0:(i<7?-3.4:-6.8); const col = i<4?i-1.5:(i<7?i-4-1:(i-7-1)); g.position.set(col*3.0,0,row);scene.add(g);meshes.push({g,b});
-  const frame=new THREE.Mesh(new THREE.BoxGeometry(3.0,4.6,.12),new THREE.MeshStandardMaterial({color:0x101013,roughness:.9}));
-  frame.position.set(g.position.x,2.6,g.position.z-1.4);scene.add(frame);
-  const slot=new THREE.Mesh(new THREE.BoxGeometry(2.6,4.0,.04),new THREE.MeshStandardMaterial({color:0x0d0d0f}));
-  slot.position.set(frame.position.x,2.6,frame.position.z+0.07);scene.add(slot);
-  if(b.card){
-    new THREE.TextureLoader().load(b.card, tx=>{
-      const card=new THREE.Mesh(new THREE.PlaneGeometry(1.5,2.0),new THREE.MeshBasicMaterial({map:tx,transparent:true}));
-      card.position.set(g.position.x,3.4,g.position.z+1.2);card.userData={card:b.card};
-      scene.add(card);meshes.push({g:card,b});
-    });
-  }
+  const g=new THREE.Group();
+  const body=new THREE.Mesh(new THREE.BoxGeometry(2.2,2.4,1.5),new THREE.MeshStandardMaterial({color:0x26262b,roughness:.6,metalness:.7}));body.position.y=1.2;g.add(body);
+  const head=new THREE.Mesh(new THREE.BoxGeometry(1.25,.75,1.0),new THREE.MeshStandardMaterial({color:0x2f2f36,roughness:.5,metalness:.8}));head.position.y=2.75;g.add(head);
+  const eye=new THREE.Mesh(new THREE.BoxGeometry(.66,.18,.06),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:b.st==='cleared'?.7:.95}));eye.position.set(0,2.75,.53);g.add(eye);
+  [[-.8,.95],[.8,1.05],[-.45,1.35],[.5,1.45]].forEach(([x,h])=>{const arm=new THREE.Mesh(new THREE.BoxGeometry(.4,h,.4),new THREE.MeshStandardMaterial({color:0x202024,roughness:.7}));arm.position.set(x,h/2+.1,0);g.add(arm);});
+  const glow=new THREE.PointLight(col,1.0,8);glow.position.set(0,2.8,1.1);g.add(glow);
+  const row=i<5?0:-4.6, colx=i<5?(i-2)*3.6:(i-5-2.5)*3.6;
+  g.position.set(colx,0,row);
+  // floor pad
+  const pad=new THREE.Mesh(new THREE.RingGeometry(1.5,1.9,40),new THREE.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.5,transparent:true,opacity:.5,side:THREE.DoubleSide}));
+  pad.rotation.x=-Math.PI/2;pad.position.set(g.position.x,.02,g.position.z);scene.add(pad);
+  // card plane
+  if(b.card){new THREE.TextureLoader().load(b.card,tx=>{const card=new THREE.Mesh(new THREE.PlaneGeometry(1.6,2.1),new THREE.MeshBasicMaterial({map:tx,transparent:true}));card.position.set(g.position.x,3.3,g.position.z+1.15);scene.add(card);});}
+  // name beam
+  const label=new THREE.Mesh(new THREE.PlaneGeometry(2.8,.34),new THREE.MeshBasicMaterial({color:0x101013}));
+  label.position.set(g.position.x,4.35,g.position.z+.8);scene.add(label);
+  scene.add(g);
+  interactables.push({g,b});
 });
-let ray=new THREE.Raycaster(),mouse=new THREE.Vector2(),hover=null;
-addEventListener('mousemove',e=>{mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;});
-addEventListener('click',()=>{
-  const hit=pick();if(!hit)return;
-  const b=hit.userData.b;const p=document.getElementById('panel');
-  p.style.display='block';
-  p.innerHTML=`<h3>${b.id} · ${b.name}</h3>
-  <div class="row"><span class="k">Company</span><span>${b.co}</span></div>
-  <div class="row"><span class="k">Status</span><span class="tag ${b.st}">${b.st==='live'?'LIVE':b.st==='pilot'?'PILOT':b.st==='cleared'?'KYC CLEARED — READY TO DEPLOY':'LOCKED'}</span></div>
-  <div class="row"><span class="k">Human pilot</span><span>${b.pilot}</span></div>
-  <div class="row"><span class="k">Agent</span><span>${b.agent}</span></div>
-  <p>${b.line}</p>
-  ${b.st==='locked'||b.st==='cleared'?'<p style="color:#b265ff">Fiction/scenes marked separately — no ops on this bay before KYC clearance.</p>':''}
-  <p style="color:#6f6f76">Readout from the MEC register · SOUL.md rulebook · receipts in the deployment vault.</p>`;
+// player: little droid
+const pg=new THREE.Group();
+const pb=new THREE.Mesh(new THREE.CapsuleGeometry(.32,.7,6,14),new THREE.MeshStandardMaterial({color:0x3a3a42,metalness:.7,roughness:.4}));pb.position.y=.75;pg.add(pb);
+const pe=new THREE.Mesh(new THREE.BoxGeometry(.4,.12,.08),new THREE.MeshStandardMaterial({color:0xffb000,emissive:0xffb000,emissiveIntensity:.9}));pe.position.set(0,1.02,.3);pg.add(pe);
+const pl=new THREE.Mesh(new THREE.SphereGeometry(.5,.8,.8),new THREE.PointLight(0xffb000,.5,5));pl.position.y=1.05;pg.add(pl);
+pg.position.copy(player.pos);scene.add(pg);
+const ray=new THREE.Raycaster();ray.far=14;const mouseN=new THREE.Vector2();
+const camYaw={a:0};
+addEventListener('mousemove',e=>{if(document.pointerLockElement){camYaw.a-=e.movementX*.0025;}else{mouseN.x=(e.clientX/innerWidth)*2-1;mouseN.y=-(e.clientY/innerHeight)*2+1;}});
+addEventListener('click',()=>{if(!document.pointerLockElement)document.getElementById('stage').requestPointerLock();});
+let near=null;
+addEventListener('keydown',e=>{player.keys[e.code]=true;
+  if(e.code==='KeyE'&&near){const p=document.getElementById('panel');p.style.display='block';const b=near.b;
+    p.innerHTML=`<h3>BAY ${b.id} · ${b.name}</h3>
+    <div class="row"><span class="k">Company</span><span>${b.co}</span></div>
+    <div class="row"><span class="k">Status</span><span class="tag ${b.st}">${ST[b.st]}</span></div>
+    <div class="row"><span class="k">Pilot</span><span>${b.pilot}</span></div>
+    <div class="row"><span class="k">Agent</span><span>${b.agent}</span></div><p>${b.line}</p>
+    <p style="color:#6f6f76">SOUL.md rulebook · receipts in the vault · no secrets beyond records.</p>`;}
 });
-function pick(){
-  ray.setFromCamera(mouse,cam);
-  const hits=[];meshes.forEach(m=>{const h=ray.intersectObject(m.g,true);if(h.length)hits.push({o:m.g,h:h[0],b:m.b});});
-  if(!hits.length)return null;
-  hits.sort((a,b)=>a.h.distance-b.h.distance);return hits[0].o;
-}
-function animate(t){
-  requestAnimationFrame(animate);
-  const w=performance.now()/1000;
-  meshes.forEach((m,i)=>{m.g.position.y=Math.sin(w*.9+i)*0.05;});
-  let hov=pick();
-  document.body.style.cursor=hov?'pointer':'default';
-  cam.position.x+=(Math.sin(w*.08)*2.6-cam.position.x)*.01;
-  cam.position.y=5.4;cam.position.z=15;
-  cam.lookAt(0,2.4,-2);
+addEventListener('keyup',e=>{player.keys[e.code]=false;});
+// walking animation state
+let walkT=0;
+function tick(){
+  requestAnimationFrame(tick);
+  const k=player.keys;let f=0,s=0;
+  if(k.KeyW||k.ArrowUp)f+=1;if(k.KeyS||k.ArrowDown)f-=1;
+  if(k.KeyA||k.ArrowLeft)s-=1;if(k.KeyD||k.ArrowRight)s+=1;
+  if(f||s){
+    const yaw=camYaw.a;
+    const dx=Math.sin(yaw)*f - Math.cos(yaw)*s, dz=Math.cos(yaw)*f + Math.sin(yaw)*s;
+    const len=Math.hypot(dx,dz), nx=player.pos.x+dx/len*player.speed, nz=player.pos.z+dz/len*player.speed;
+    if(nx>-34&&nx<34&&nz>-11&&nz<16){player.pos.x=nx;player.pos.z=nz;}
+    walkT+=.22;
+  } else walkT+=(0-walkT)*.15;
+  pg.position.set(player.pos.x,Math.abs(Math.sin(walkT))*.04,player.pos.z);
+  // camera follows behind
+  const cx=player.pos.x+Math.sin(camYaw.a)*5.2, cz=player.pos.z+Math.cos(camYaw.a)*5.2;
+  cam.position.lerp(new THREE.Vector3(cx,3.1,cz),.12);
+  cam.lookAt(player.pos.x,1.2,player.pos.z);
+  // proximity
+  near=null;let best=3.2;
+  interactables.forEach(it=>{
+    const d=pg.position.distanceTo(it.g.position);
+    it.g.rotation.y=Math.atan2(pg.position.x-it.g.position.x,pg.position.z-it.g.position.z);
+    if(d<best){best=d;near=it;}
+  });
+  const hint=document.getElementById('hint');
+  if(near){hint.style.display='block';hint.textContent=`BAY ${near.b.id} · ${near.b.name} — press E`;}else hint.style.display='none';
+  // bob eye glow
+  interactables.forEach((it,i)=>{it.g.children[2].material.emissiveIntensity=.8+Math.sin(performance.now()/300+i)*0.15;});
   rnd.render(scene,cam);
 }
-animate();
+tick();
 addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rnd.setSize(innerWidth,innerHeight);});
-</script>
-</body>
-</html>
+</script></body></html>
