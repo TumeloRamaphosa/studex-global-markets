@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fight Night — Russia vs South Africa</title>
+<style>
+  body { margin:0; color:var(--foreground); font-family:var(--app-font, sans-serif); }
+  section { padding:18px 8px; border-bottom:1px solid var(--border); }
+  h1,h2 { margin:0 0 8px; }
+  .title { font-size:clamp(26px,5vw,44px); font-weight:800; color:var(--pink,#ff2d78); }
+  .vs { text-align:center; font-weight:800; font-size:clamp(20px,4vw,30px); letter-spacing:2px; }
+  .tag { color:var(--muted-foreground); max-width:640px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:12px; }
+  .card { border:1px solid var(--border); border-radius:10px; padding:12px; }
+  .card h3 { margin:0 0 4px; font-size:14px; color:#e63232; }
+  .flag { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--muted-foreground); }
+  .cta { display:inline-block; margin-top:8px; background:#ff2d78; color:#fff; padding:8px 14px;
+         border-radius:8px; font-weight:700; text-decoration:none; cursor:pointer; border:0; font-size:13px; }
+  .tbd { color:var(--muted-foreground); font-size:13px; }
+</style>
+</head>
+<body>
+<section>
+  <div class="title">🥊 FIGHT NIGHT</div>
+  <div class="vs">RUSSIA <span style="color:#ff2d78">VS</span> SOUTH AFRICA</div>
+  <p class="tag">The wife's promotion × RDGM — top Russian fighters vs top South African fighters.
+  Date and city TBA first on Discord (STUDEX D#VOP$). Undercard, venue and tickets below.</p>
+</section>
+<section>
+  <h2>Fight Card</h2>
+  <div class="cards">
+    <div class="card"><h3>Main Event</h3><div class="flag">Boxing · Heavyweight</div><p class="tbd">Russia 🇷🇺 vs South Africa 🇿🇦 — names drop on Discord first.</p></div>
+    <div class="card"><h3>Co-Main</h3><div class="flag">MMA · Catchweight</div><p class="tbd">TBD — via Natalia's promotion.</p></div>
+    <div class="card"><h3>Undercard</h3><div class="flag">Boxing + MMA</div><p class="tbd">Local SA talent vs Russian prospects.</p></div>
+  </div>
+</section>
+<section>
+  <h2>Join the list</h2>
+  <button class="cta" data-hermes-send="Guest relations: put me on the Fight Night list — Russia vs South Africa.">Join the fight list</button>
+  <button class="cta" data-hermes-send="Guest relations: I want to sponsor or work the Fight Night event.">Sponsor / work</button>
+</section>
+<div style="padding:12px 8px 40px;color:var(--muted-foreground);font-size:12px;">RDGM × Studio Promotion — Guest Relations desk v0.1</div>
+</body>
+</html>
