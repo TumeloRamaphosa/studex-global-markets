@@ -85,6 +85,10 @@ const gantry=new THREE.Mesh(new THREE.BoxGeometry(64,.5,.7),new THREE.MeshStanda
 new THREE.TextureLoader().load('cards/studex-bull-concept-01.png',tx=>{
   const board=new THREE.Mesh(new THREE.PlaneGeometry(14,7.9),new THREE.MeshBasicMaterial({map:tx}));
   board.position.set(0,5.2,-13.55);scene.add(board);});
+// authentic STUDEX GLOBAL MARKETS logo (from Robo Noir build, approved brand asset)
+new THREE.TextureLoader().load('cards/studex-global-markets-logo.png',tx=>{
+  const logo=new THREE.Mesh(new THREE.PlaneGeometry(6,6),new THREE.MeshBasicMaterial({map:tx,transparent:true}));
+  logo.position.set(0,5.0,13.2);logo.rotation.y=Math.PI;scene.add(logo);});
 const FLICK=[];
 [[-20,-14],[0,-14],[20,-14],[-8,6],[8,6]].forEach(([x,z],i)=>{const sl=new THREE.PointLight(0xffb000,1.2,30);sl.position.set(x,7.2,z+1.5);scene.add(sl);FLICK.push(sl);
  const lamp=new THREE.Mesh(new THREE.BoxGeometry(.4,.15,.15),new THREE.MeshStandardMaterial({color:0xffd27a,emissive:0xffd27a,emissiveIntensity:1}));lamp.position.set(x,7.6,z+1.4);scene.add(lamp);});
