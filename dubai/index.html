@@ -1,171 +1,24 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Africa Biz Dubai — Guest Relations</title>
-<style>
-  :root { --pink:#ff2d78; --red:#e63232; --bg2:rgba(255,45,120,.08); }
-  body { color:var(--foreground); background:transparent; margin:0; font-family:var(--app-font, sans-serif); }
-  section { padding:20px 8px; border-bottom:1px solid var(--border); }
-  h1,h2,h3 { margin:0 0 10px; }
-  .brand { font-size:clamp(24px,5vw,42px); font-weight:800; letter-spacing:.5px; }
-  .brand .d { color:var(--pink); }
-  .tag { color:var(--muted-foreground); margin-top:6px; max-width:640px; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
-  .card { border:1px solid var(--border); border-radius:10px; padding:14px; background:var(--card); }
-  .card h3 { color:var(--pink); font-size:15px; }
-  .card p { margin:6px 0 0; font-size:13px; color:var(--muted-foreground); }
-  .when { font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--pink); margin-bottom:2px; }
-  .pillarea { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
-  .pill { border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:12px;
-          background:var(--bg2); color:var(--foreground); cursor:pointer; }
-  .pill:hover { border-color:var(--pink); }
-  .event { border-left:3px solid var(--red); }
-  .sched { max-width:760px; }
-  .sched td:first-child { color:var(--pink); font-weight:700; white-space:nowrap; padding-right:16px; }
-  .chat { border:1px solid var(--border); border-radius:12px; background:var(--card);
-          padding:14px; max-width:760px; }
-  .msg { padding:10px 12px; border-radius:10px; background:var(--bg2); font-size:14px; line-height:1.5; white-space:pre-line; }
-  .msg + .msg { margin-top:8px; }
-  .who { font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--pink); margin-bottom:4px; }
-  .inputrow { display:flex; gap:8px; margin-top:12px; }
-  .inputrow input { flex:1; border:1px solid var(--border); background:transparent; color:var(--foreground);
-                    border-radius:8px; padding:10px 12px; font-size:14px; }
-  .send { background:var(--pink); color:#fff; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; font-weight:700; }
-  .cta { display:inline-block; margin-top:10px; background:var(--pink); color:#fff; padding:10px 18px;
-         border-radius:10px; font-weight:700; text-decoration:none; cursor:pointer; border:0; font-size:14px; }
-  .closed { color:#eab308; font-weight:700; }
-  .live { color:#4ade80; font-weight:700; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  td, th { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); }
-  th { color:var(--pink); }
-  .foot { color:var(--muted-foreground); font-size:12px; padding:14px 8px 40px; }
-  h2::after { content:""; display:block; width:56px; height:3px; background:var(--pink); margin-top:6px; border-radius:2px; }
-</style>
-</head>
-<body>
-
-<section>
-  <div class="brand">AFRICA BIZ <span class="d">DUBAI</span> <span class="glitch">// RDGM</span></div>
-  <div class="tag">StudEx Red Dragon Global Markets — the Russia–Africa trade bridge via Dubai.
-  Year-end gaming season · Fight Night · Coffee corridor. <span class="live">● Guest Relations online</span></div>
-</section>
-
-<section>
-  <h2>Dubai 48H — 26–28 December · UAE</h2>
-  <div class="tag" style="margin-bottom:12px">Sergio and our gaming partners lead 48 hours of team play in Dubai —
-  from opening matches to the final leaderboard. Teams play in scheduled windows with time to rest.
-  All times Dubai local <b>UTC+4</b>.</div>
-  <table style="max-width:760px" class="sched">
-    <tr><td>00–04h</td><td><b>Check-in &amp; warm-up</b> — verify rosters, test connections, brief captains on scoring</td></tr>
-    <tr><td>04–16h</td><td><b>Qualifiers</b> — teams play in groups; referees verify each result</td></tr>
-    <tr><td>16–24h</td><td><b>Partner showcases</b> — fresh crews run exhibition matches while qualifiers rest</td></tr>
-    <tr><td>24–36h</td><td><b>Knockout rounds</b> — captains confirm the bracket before the first elimination match</td></tr>
-    <tr><td>36–44h</td><td><b>Semifinals &amp; finals</b> — breaks between matches for score reviews and equipment checks</td></tr>
-    <tr><td>44–48h</td><td><b>Results &amp; closing</b> — appeals resolved, standings verified, highlights for South Africa selected</td></tr>
-  </table>
-  <div class="card" style="max-width:760px;margin-top:14px">
-    <p><span class="closed">Registration currently closed</span> — venue, start time, games and entry rules pending.
-    Waiting list is live via Guest Relations and Discord.</p>
-    <button class="cta" data-hermes-send="Guest relations: put me on the Dubai 48H waiting list.">Join the waiting list</button>
-  </div>
-</section>
-
-<section>
-  <h2>Year-end events</h2>
-  <div class="cards">
-    <div class="card event">
-      <div class="when">26–28 Dec · Dubai, UAE</div>
-      <h3>🎮 Dubai 48H Gaming Weekend</h3>
-      <p>Sergio leads the gaming weekend. Scheduled windows, referees, partner showcases.</p>
-      <button class="cta" data-hermes-send="Guest relations: put me on the Dubai 48H waiting list.">Waiting list</button>
-    </div>
-    <div class="card event">
-      <div class="when">30 Dec · Kronendal</div>
-      <h3>🍿 Dubai Highlights Screening</h3>
-      <p>Meet Natalia — screening of Dubai highlights and introductions between gaming and business partners. Address and time to follow.</p>
-      <button class="cta" data-hermes-send="Guest relations: I want the Kronendal screening details — address and time.">Notify me</button>
-    </div>
-    <div class="card event">
-      <div class="when">31 Dec · Cape Town</div>
-      <h3>🥂 Year-End Gathering</h3>
-      <p>Partners together to review results and agree January follow-ups. Venue and time to follow.</p>
-      <button class="cta" data-hermes-send="Guest relations: I want the New Year gathering details — venue and time.">Notify me</button>
-    </div>
-    <div class="card event">
-      <div class="when">Date pending</div>
-      <h3>🥊 Cape Town Fight Night</h3>
-      <p>The proposed South Africa vs Russia showcase — boxing &amp; MMA with Natalia's promotion.</p>
-      <a class="cta" href="/studex-global-markets/fight-night/">Fight Night page</a>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>Guest Relations — talk to the agent</h2>
-  <div class="chat" id="chat">
-    <div class="msg" id="greeting"></div>
-    <div id="transcript"></div>
-    <div class="pillarea" id="quick"></div>
-    <div class="inputrow">
-      <input id="q" placeholder="Ask Guest Relations anything…">
-      <button class="send" onclick="send()">Send</button>
-    </div>
-  </div>
-</section>
-
-<section>
-  <h2>The House</h2>
-  <table>
-    <tr><th>Partner</th><th>Lane</th></tr>
-    <tr><td><b>Natalia</b></td><td>Russia side · Boxing &amp; MMA promotion · Kronendal screening host</td></tr>
-    <tr><td><b>Sergio (Sergo)</b></td><td>Head of UAE &amp; Middle East · leads Dubai 48H · coffee corridor</td></tr>
-    <tr><td><b>Chris Peralta</b></td><td>Co-founder, StudEx Wildlife · Africa Valley &amp; Silicon Valley</td></tr>
-    <tr><td><b>Mr T (founder)</b></td><td>RDGM · StudEx D#VOP$ · deals</td></tr>
-  </table>
-</section>
-
-<div class="foot">Africa Biz Dubai × Red Dragon Global Markets — STUDEX D#VOP$ · Guest Relations desk v0.2 · synced with the official year-end programme</div>
-
-<script>
-window.REPLIES = {
-  "welcome": "Welcome to Africa Biz Dubai 🐉\n\nI'm Guest Relations — your host for RDGM.\nDubai 48H runs 26–28 December. Ask me about events, the Fight Night, coffee trade or partner deals.",
-  "default": "Logged with Guest Relations ✅\n\nYour request is with the RDGM desk — follow-ups land on Discord (STUDEX D#VOP$).",
-  "Guest relations: put me on the Dubai 48H waiting list.": "On the Dubai 48H waiting list ✅\n\nRegistration is officially closed, but waiting-list names go to the top — if a slot opens or doors reopen, you hear first via Discord (STUDEX D#VOP$).",
-  "Guest relations: I want the Kronendal screening details — address and time.": "Noted for 30 December ✅\n\nKronendal screening — Dubai highlights + partner introductions. Address and time drop soon; I'll flag you the moment they land.",
-  "Guest relations: I want the New Year gathering details — venue and time.": "Noted for 31 December ✅\n\nCape Town year-end gathering — venue and time to follow. Discord gets the drop first.",
-  "Guest relations: how do I join the RDGM Arena Discord tournaments?": "Three steps:\n\n1) Join STUDEX D#VOP$ on Discord\n2) Type /signup in #event-signups\n3) Show up on game day — brackets auto-build\n\n48H leaderboard winners get priority seeds at Fight Night.",
-  "Guest relations: I want a partner intro for the coffee corridor.": "Coffee corridor intro 🌍\n\nSergio runs the UAE & Middle East desk. Send your company profile and Guest Relations routes it same-day.\nOpen lanes: UAE→Africa sourcing, Russia distribution, Dubai warehousing."
-};
-function esc(s){return document.createElement('div').textContent=s, s;}
-function render(){
-  const h=document.getElementById('greeting');
-  h.innerHTML='<div class="who">Guest Relations</div>'+esc(REPLIES.welcome);
-  const t=document.getElementById('transcript'); t.innerHTML='';
-  (JSON.parse(localStorage.getItem('abdg_chat')||'null')||[]).forEach(([,txt,role])=>{
-    const d=document.createElement('div'); d.className='msg';
-    d.innerHTML='<div class="who">'+esc(role)+'</div>'+esc(txt);
-    t.appendChild(d);
-  });
-  const q=document.getElementById('quick'); q.innerHTML='';
-  ["Dubai 48H waiting list","Kronendal screening details","New Year gathering details","Coffee partner intro"]
-    .map(s=>({btn:s,prompt:"Guest relations: "+s+"."}))
-    .forEach(o=>{const b=document.createElement('button');b.className='pill';b.dataset.hermesSend=o.prompt;b.textContent=o.btn;q.appendChild(b);});
-}
-function log(txt,role){const a=JSON.parse(localStorage.getItem('abdg_chat')||'[]');a.push([txt,'',role]);localStorage.setItem('abdg_chat',JSON.stringify(a));render();}
-function send(){
-  const i=document.getElementById('q'); const v=i.value.trim(); if(!v)return; i.value='';
-  log('You: '+v,'—');
-  setTimeout(()=>{
-    const keys=Object.keys(REPLIES).filter(k=>k!=='welcome'&&k!=='default');
-    const hit=keys.find(k=>v.toLowerCase()===k.toLowerCase())
-      || keys.find(k=>v.toLowerCase().includes(k.toLowerCase().replace('guest relations: ','').replace('.','').slice(0,20)));
-    log(REPLIES[hit]||REPLIES.default,'Guest Relations');
-    try{window.hermes.send('Guest relations desk — visitor asked: '+v);}catch(e){}
-  },400);
-}
-render();
-</script>
-</body>
-</html>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Africa Biz × Red Dragon | Dubai 48H</title>
+<style>*{box-sizing:border-box}html{font:16px Arial,sans-serif;color:#fff9ed;background:#101012;scroll-behavior:smooth}body{margin:0}header,section,footer{padding:5vw 7vw}header,footer{display:flex;align-items:center;justify-content:space-between;padding-block:26px;border-bottom:1px solid #373538;font-weight:bold}a{color:inherit;text-decoration:none}i,time,small{font:bold .9rem monospace;color:#ff624b;text-transform:uppercase;letter-spacing:.075em}.hero{display:grid;grid-template-columns:46% 54%;align-items:center;background:radial-gradient(ellipse at 77% 50%,#521516,transparent 56%);overflow:hidden}h1{font-size:11.6vw;line-height:.84;letter-spacing:-.085em;margin:34px 0}em{color:#ff4835;font-style:normal}p{font-size:1.12rem;line-height:1.55;color:#d2ceca;max-width:48ch}.cta{display:inline-block;padding:16px 23px;background:#ff503a;color:#120b09;font-weight:bold;border-radius:5px;margin-top:14px}svg{width:112%;margin-left:-5%;pointer-events:none}h2{font-size:clamp(2.3rem,5vw,6rem);letter-spacing:-.065em;margin:16px 0 35px}section{border-bottom:1px solid #393638}#dates{background:#19191c}summary,article{display:grid;grid-template-columns:25% 1fr auto;align-items:center;gap:16px;padding:24px 0;border-top:1px solid #484449;font-weight:bold;font-size:1.55rem}summary{cursor:pointer}summary:after{content:'+'}details[open] summary:after{content:'−'}details p{margin:0 0 30px 25%;max-width:65ch}article p{margin:5px 0;font-weight:400;max-width:60ch}summary:hover,header a:hover{color:#ff614d}footer{color:#bbb;font-size:.9rem}@media(max-width:730px){.hero{display:block;padding-top:50px}h1{font-size:23vw}svg{display:block;margin-top:-12px}header{font-size:.82rem}summary,article{grid-template-columns:1fr auto}time{grid-column:1/-1}details p{margin-left:0}section{padding-block:45px}footer{flex-wrap:wrap;gap:16px}}</style>
+<header><b>AFRICA BIZ <em>×</em> RED DRAGON</b><a href="#dates">All events</a></header>
+<section class=hero><div><small>26–28 December 2026 · UAE</small><h1>DUBAI<br><em>48H</em></h1><p>Sergio and our gaming partners lead 48 hours of team play in Dubai, from opening matches to the final leaderboard.</p><a class=cta href="#play">Explore the programme</a></div>
+<svg viewBox="0 0 700 650" role="img" aria-label="Red game controller over the Dubai skyline at sunset"><defs>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ff9959"/><stop offset=".55" stop-color="#ff3721"/><stop offset="1" stop-color="#a6081a"/></linearGradient>
+<linearGradient id="red" x2=".4" y2="1"><stop stop-color="#ffbe91"/><stop offset=".16" stop-color="#ff5035"/><stop offset=".6" stop-color="#cf1019"/><stop offset="1" stop-color="#570815"/></linearGradient>
+<radialGradient id="black" cx=".35" cy=".2" r=".8"><stop stop-color="#51424a"/><stop offset="1" stop-color="#0c090f"/></radialGradient>
+<pattern id="scan" width="5" height="7" patternUnits="userSpaceOnUse"><path stroke="#381016" opacity=".3" d="M0 1H5"/></pattern>
+<g id="stick"><circle r="45" fill="#100a10" stroke="#f64635" stroke-width="3"/><circle cy="-7" r="34" fill="url(#black)" stroke="#62535a" stroke-width="3"/><circle cy="-7" r="26" fill="none" stroke="#121015" stroke-width="3"/></g>
+<g id="key"><circle r="18" fill="url(#black)" stroke="#0c060c" stroke-width="4"/><circle r="6" fill="#ff8065"/></g>
+<path id="shell" d="M-251 137Q-259 56-221-96Q-190-184-101-147Q0-133 101-147Q190-184 221-96Q259 56 251 137Q239 201 184 171L100 75Q0 51-100 75L-184 171Q-239 201-251 137Z"/></defs>
+<circle cx="356" cy="313" r="285" fill="url(#sun)"/><circle cx="356" cy="313" r="285" fill="url(#scan)"/>
+<g fill="#220d16"><path d="M412 480V252h10v-52h9v-40h7v-52h6l5-88 5 102h6v48h8v51h8v67h8v192Z"/><path d="M45 538V367h30v-75h24v103h22V266h19v-27h6v27h13v78h30v-35h28v149h310V281h22v-49h6v49h9v59h23v-37h28v95h18v-41h22v181Z"/></g>
+<g transform="translate(340 361) rotate(-16)"><use href="#shell" y="19" fill="#300917" stroke="#110a10" stroke-width="10"/><use href="#shell" fill="url(#red)" stroke="#ff785b" stroke-width="4"/>
+<path fill="#200f17" d="M-208-71Q-183-148-117-116L-65-99H65L117-116Q183-148 208-71Q225 2 160 19L105 67Q0 47-105 67L-160 19Q-225 2-208-71Z"/>
+<use href="#stick" x="-76" y="23"/><use href="#stick" x="76" y="23"/><path d="M-164-100h32v32h32v32h-32v32h-32v-32h-32v-32h32Z" fill="url(#black)" stroke="#050509" stroke-width="6"/>
+<use href="#key" x="150" y="-92"/><use href="#key" x="150" y="-14"/><use href="#key" x="111" y="-53"/><use href="#key" x="189" y="-53"/><path fill="#ff493b" d="M-19-70H0L-13-42H-32ZM10-70H29L16-42H-3Z"/></g></svg></section>
+<section id=dates><small>StudEx Red Dragon Global Markets</small><h2>Year-end events</h2>
+<details open><summary><time>26–28 Dec</time>Dubai, UAE</summary><p>Sergio leads the gaming weekend. Teams play in scheduled windows with time to rest. StudEx Meat ticket prices will be announced soon. Registration is currently closed. Venue, start time, games and entry rules are pending. All times will use Dubai local time (UTC+4).</p></details>
+<details><summary><time>30 Dec</time>Kronendal</summary><p>Meet Natalia for a proposed screening of Dubai highlights and introductions between gaming and business partners. Address and time to follow.</p></details>
+<details><summary><time>31 Dec</time>Cape Town</summary><p>The proposed year-end gathering brings partners together to review results and agree on January follow-ups. Venue and time to follow.</p></details><article><time>Date pending</time><div><a href="fight-night.html" style="text-decoration:underline;text-underline-offset:5px">Cape Town Fight Night</a><p>Explore the proposed South Africa and Russia showcase.</p></div></article></section>
+<section id=play><small>Proposed schedule · Hours from kickoff</small><h2>Inside the 48 hours</h2>
+<article><time>Hours 00–04</time><div>Check-in and warm-up<p>Verify rosters, test connections and brief captains on scoring.</p></div></article><article><time>Hours 04–16</time><div>Qualifiers<p>Teams play in groups. Referees verify each result.</p></div></article><article><time>Hours 16–24</time><div>Partner showcases<p>Fresh crews run exhibition matches while qualifiers rest.</p></div></article><article><time>Hours 24–36</time><div>Knockout rounds<p>Captains confirm the bracket before the first elimination match.</p></div></article><article><time>Hours 36–44</time><div>Semifinals and finals<p>Leave breaks between matches for score reviews and equipment checks.</p></div></article><article><time>Hours 44–48</time><div>Results and closing<p>Resolve appeals, verify standings and select highlights for South Africa.</p></div></article></section><script src="event-media.js"></script><footer>Africa Biz × Red Dragon <span>Event programme · December 2026</span></footer></html>
