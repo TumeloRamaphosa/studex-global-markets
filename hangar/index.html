@@ -30,7 +30,7 @@
 </head>
 <body>
 <div id="stage"></div>
-<div class="hud" id="topbar"><span class="lamp"></span><b>STUDMECH HANGAR</b><span id="hb">bays 6 · mechs synced v2 · 9 bays · official mech cards</span><span style="margin-left:auto"><a href="/studex-global-markets/" style="color:#8a8a90">main site ↗</a></span></div>
+<div class="hud" id="topbar"><span class="lamp"></span><b>STUDMECH HANGAR</b><span id="hb">bays 6 · mechs synced v3 · full register KYC-cleared 2026-12-16</span><span style="margin-left:auto"><a href="/studex-global-markets/" style="color:#8a8a90">main site ↗</a></span></div>
 <div class="hud" id="tasks">
   <h3>Task wall — SOUL.md mission</h3>
   <div class="task"><b>Know the business</b> <i>· every mech</i><br>Learn products, people, workflows from approved sources. Cite everything.</div>
@@ -39,20 +39,21 @@
   <div class="task"><b>Receipts</b> <i>· all work</i><br>Date, task, sources, result, reviewer → deployment vault.</div>
 </div>
 <div class="hud" id="panel"></div>
-<div class="hud" id="legend"><span>Click a bay for the mech readout.</span><br>STATUS SHOWN FROM THE MEC REGISTER — NO SECRETS, NO CLAIMS BEYOND RECORDS. ODESSUS SCENES ARE FICTION.</div>
+<div class="hud" id="legend"><span>Click a bay for the mech readout.</span><br>KYC: ALL COMPANIES CLEARED BY THE HUMAN LEGAL TEAM — RECORD 2026-12-16. STATUS: REGISTER + FOUNDER RECORD. NO SECRETS. ODESSUS SCENES ARE FICTION.</div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 const BAYS=[
  {id:"BAY 01",name:"ROBUSCA-REX",co:"Studex Global Markets",st:"live",pilot:"Tumelo",agent:"Hermes · coordinator (Robusca)",card:"cards/robusca-rex-v3b-subtle.jpg",line:"Ready-to-deploy MEC — Notion + vault kits exist; VM/Git/Drive pending provisioning."},
  {id:"BAY 02",name:"UVELKA",co:"Uvelka OS",st:"live",pilot:"Natalia",agent:"Hermes · ops",card:"cards/meat-card-3x4-v7.jpg",line:"KYC, NDA, counsel signed 26 Nov. Agriculture · distribution · women-led enterprise."},
- {id:"BAY 03",name:"AFRICABIZ",co:"Africa Biz",st:"locked",pilot:"—",agent:"awaiting KYC",card:"cards/global-markets-card-3x4-v5.jpg",line:"Pending KYC — no workspace, vault, VM or agent until clearance."},
- {id:"BAY 04",name:"KRONENDAL",co:"The Pantry 1713",st:"locked",pilot:"Natalia",agent:"awaiting KYC",card:"cards/kronendal-card-3x4-v2.jpg",line:"Coffee · meat · biltong estate. Pending KYC. Coffee-experience home."},
- {id:"BAY 05",name:"NTECHLAB",co:"NtechLab",st:"locked",pilot:"—",agent:"awaiting KYC",card:"",line:"AI/facial recognition partner track. Pending KYC."},
+ {id:"BAY 03",name:"AFRICABIZ",co:"Africa Biz",st:"cleared",pilot:"Tumelo",agent:"awaiting provisioning",card:"cards/global-markets-card-3x4-v5.jpg",line:"KYC CLEARED by human legal team (record 2026-12-16). Ready for provisioning: VM, Git, Drive, Hermes."},
+ {id:"BAY 04",name:"KRONENDAL",co:"The Pantry 1713",st:"cleared",pilot:"Natalia",agent:"awaiting provisioning",card:"cards/kronendal-card-3x4-v2.jpg",line:"KYC CLEARED by human legal team (16 Dec 2026). Coffee-experience home — provisioning next."},
+ {id:"BAY 05",name:"NTECHLAB",co:"NtechLab",st:"cleared",pilot:"—",agent:"awaiting provisioning",card:"",line:"KYC CLEARED by human legal team (16 Dec 2026). Partner track: AI/facial recognition demos."},
  {id:"BAY 06",name:"SVHQ PILOT",co:"Chris Peralta",st:"pilot",pilot:"Chris",agent:"Hermes · first intake",card:"",line:"Proposed first mech intake. One phone question: what does this business sell, who for, what next?"},
- {id:"BAY 07",name:"PHARMASYNTEZ",co:"Pharmasyntez",st:"locked",pilot:"—",agent:"onboarding review",card:"",line:"Not yet in the MEC register — legal entity and scope unverified."},
+ {id:"BAY 07",name:"PHARMASYNTEZ",co:"Pharmasyntez",st:"cleared",pilot:"—",agent:"onboarding review",card:"",line:"KYC clearance reported by founder legal team (16 Dec 2026). Register entry + scope to be recorded in onboarding review."},
  {id:"BAY 08",name:"RED ARMADILLO",co:"Red Armadillo Coffee",st:"pilot",pilot:"Founder",agent:"Hermes · commerce",card:"cards/global-markets-card-3x4-v5.jpg",line:"Internal pilot — private preview only, pending audit before any company connection."},
- {id:"BAY 09",name:"ADAM SMASHER",co:"Orchestration mech",st:"live",pilot:"Founder + Robusca",agent:"Hermes · orchestrator",card:"cards/global-markets-card-3x4-v5.jpg",line:"Portfolio orchestration droid — droid roles kept separate from the company MEC."}
+ {id:"BAY 09",name:"ADAM SMASHER",co:"Orchestration mech",st:"live",pilot:"Founder + Robusca",agent:"Hermes · orchestrator",card:"cards/global-markets-card-3x4-v5.jpg",line:"Portfolio orchestration droid — droid roles kept separate from the company MEC."},
+ {id:"BAY 10",name:"ART ENGINEERING",co:"Modular data centres",st:"cleared",pilot:"—",agent:"awaiting provisioning",card:"",line:"KYC CLEARED by human legal team (16 Dec 2026). RFQ gate first: configs, pricing, sanctions/export clearance, delivery."}
 ];
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b0b0c);scene.fog=new THREE.Fog(0x0b0b0c,18,60);
 const cam=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,.1,200);cam.position.set(0,5.4,15);
@@ -63,7 +64,7 @@ const rim=new THREE.PointLight(0xb265ff,.5,60);rim.position.set(8,6,-6);scene.ad
 const floor=new THREE.Mesh(new THREE.PlaneGeometry(60,40),new THREE.MeshStandardMaterial({color:0x141416,roughness:.95}));
 floor.rotation.x=-Math.PI/2;scene.add(floor);
 const grid=new THREE.GridHelper(60,30,0x2a2a2e,0x1c1c1f);grid.position.y=.01;scene.add(grid);
-const C={live:0xffb000,locked:0x55555a,pilot:0x7aa2ff};
+const C={live:0xffb000,locked:0x55555a,pilot:0x7aa2ff,cleared:0x4ade80};
 const meshes=[];
 BAYS.forEach((b,i)=>{
   const g=new THREE.Group();
@@ -76,7 +77,7 @@ BAYS.forEach((b,i)=>{
   eye.position.set(0,2.65,.52);g.add(eye);
   [ -0.75, 0.75 ].forEach(x=>{const arm=new THREE.Mesh(new THREE.BoxGeometry(.4,1.7,.4),new THREE.MeshStandardMaterial({color:0x202024,roughness:.7}));arm.position.set(x,1.15,0);g.add(arm);});
   const glow=new THREE.PointLight(col,b.st==='locked'?.4:1.1,7);glow.position.set(0,2.7,1);g.add(glow);
-  const row = i<5?0:-4; const col = i<5?i-2:i-5-1.5; g.position.set(col*3.0,0,row);scene.add(g);meshes.push({g,b});
+  const row = i<4?0:(i<7?-3.4:-6.8); const col = i<4?i-1.5:(i<7?i-4-1:(i-7-1)); g.position.set(col*3.0,0,row);scene.add(g);meshes.push({g,b});
   const frame=new THREE.Mesh(new THREE.BoxGeometry(3.0,4.6,.12),new THREE.MeshStandardMaterial({color:0x101013,roughness:.9}));
   frame.position.set(g.position.x,2.6,g.position.z-1.4);scene.add(frame);
   const slot=new THREE.Mesh(new THREE.BoxGeometry(2.6,4.0,.04),new THREE.MeshStandardMaterial({color:0x0d0d0f}));
@@ -97,11 +98,11 @@ addEventListener('click',()=>{
   p.style.display='block';
   p.innerHTML=`<h3>${b.id} · ${b.name}</h3>
   <div class="row"><span class="k">Company</span><span>${b.co}</span></div>
-  <div class="row"><span class="k">Status</span><span class="tag ${b.st}">${b.st==='live'?'LIVE':b.st==='pilot'?'PILOT':'PENDING KYC — LOCKED'}</span></div>
+  <div class="row"><span class="k">Status</span><span class="tag ${b.st}">${b.st==='live'?'LIVE':b.st==='pilot'?'PILOT':b.st==='cleared'?'KYC CLEARED — READY TO DEPLOY':'LOCKED'}</span></div>
   <div class="row"><span class="k">Human pilot</span><span>${b.pilot}</span></div>
   <div class="row"><span class="k">Agent</span><span>${b.agent}</span></div>
   <p>${b.line}</p>
-  ${b.st==='locked'?'<p style="color:#b265ff">Fiction/scenes marked separately — no ops on this bay before KYC clearance.</p>':''}
+  ${b.st==='locked'||b.st==='cleared'?'<p style="color:#b265ff">Fiction/scenes marked separately — no ops on this bay before KYC clearance.</p>':''}
   <p style="color:#6f6f76">Readout from the MEC register · SOUL.md rulebook · receipts in the deployment vault.</p>`;
 });
 function pick(){
