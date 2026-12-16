@@ -12,16 +12,18 @@
   .brand { font-size:clamp(24px,5vw,42px); font-weight:800; letter-spacing:.5px; }
   .brand .d { color:var(--pink); }
   .tag { color:var(--muted-foreground); margin-top:6px; max-width:640px; }
-  .glitch { color:var(--pink); }
   .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; }
   .card { border:1px solid var(--border); border-radius:10px; padding:14px; background:var(--card); }
   .card h3 { color:var(--pink); font-size:15px; }
   .card p { margin:6px 0 0; font-size:13px; color:var(--muted-foreground); }
+  .when { font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--pink); margin-bottom:2px; }
   .pillarea { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
   .pill { border:1px solid var(--border); border-radius:999px; padding:6px 12px; font-size:12px;
           background:var(--bg2); color:var(--foreground); cursor:pointer; }
   .pill:hover { border-color:var(--pink); }
   .event { border-left:3px solid var(--red); }
+  .sched { max-width:760px; }
+  .sched td:first-child { color:var(--pink); font-weight:700; white-space:nowrap; padding-right:16px; }
   .chat { border:1px solid var(--border); border-radius:12px; background:var(--card);
           padding:14px; max-width:760px; }
   .msg { padding:10px 12px; border-radius:10px; background:var(--bg2); font-size:14px; line-height:1.5; white-space:pre-line; }
@@ -33,11 +35,12 @@
   .send { background:var(--pink); color:#fff; border:0; border-radius:8px; padding:10px 16px; cursor:pointer; font-weight:700; }
   .cta { display:inline-block; margin-top:10px; background:var(--pink); color:#fff; padding:10px 18px;
          border-radius:10px; font-weight:700; text-decoration:none; cursor:pointer; border:0; font-size:14px; }
-  .foot { color:var(--muted-foreground); font-size:12px; padding:14px 8px 40px; }
-  table { width:100%; border-collapse:collapse; font-size:13px; }
-  td, th { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); th { } }
-  th { color:var(--pink); }
+  .closed { color:#eab308; font-weight:700; }
   .live { color:#4ade80; font-weight:700; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  td, th { text-align:left; padding:8px 6px; border-bottom:1px solid var(--border); }
+  th { color:var(--pink); }
+  .foot { color:var(--muted-foreground); font-size:12px; padding:14px 8px 40px; }
   h2::after { content:""; display:block; width:56px; height:3px; background:var(--pink); margin-top:6px; border-radius:2px; }
 </style>
 </head>
@@ -45,8 +48,58 @@
 
 <section>
   <div class="brand">AFRICA BIZ <span class="d">DUBAI</span> <span class="glitch">// RDGM</span></div>
-  <div class="tag">Red Dragon Global Markets — the Russia–Africa trade bridge via Dubai.
-  Coffee on the UAE corridor · Combat sports · Partner operations. <span class="live">● Guest Relations online</span></div>
+  <div class="tag">StudEx Red Dragon Global Markets — the Russia–Africa trade bridge via Dubai.
+  Year-end gaming season · Fight Night · Coffee corridor. <span class="live">● Guest Relations online</span></div>
+</section>
+
+<section>
+  <h2>Dubai 48H — 26–28 December · UAE</h2>
+  <div class="tag" style="margin-bottom:12px">Sergio and our gaming partners lead 48 hours of team play in Dubai —
+  from opening matches to the final leaderboard. Teams play in scheduled windows with time to rest.
+  All times Dubai local <b>UTC+4</b>.</div>
+  <table style="max-width:760px" class="sched">
+    <tr><td>00–04h</td><td><b>Check-in &amp; warm-up</b> — verify rosters, test connections, brief captains on scoring</td></tr>
+    <tr><td>04–16h</td><td><b>Qualifiers</b> — teams play in groups; referees verify each result</td></tr>
+    <tr><td>16–24h</td><td><b>Partner showcases</b> — fresh crews run exhibition matches while qualifiers rest</td></tr>
+    <tr><td>24–36h</td><td><b>Knockout rounds</b> — captains confirm the bracket before the first elimination match</td></tr>
+    <tr><td>36–44h</td><td><b>Semifinals &amp; finals</b> — breaks between matches for score reviews and equipment checks</td></tr>
+    <tr><td>44–48h</td><td><b>Results &amp; closing</b> — appeals resolved, standings verified, highlights for South Africa selected</td></tr>
+  </table>
+  <div class="card" style="max-width:760px;margin-top:14px">
+    <p><span class="closed">Registration currently closed</span> — venue, start time, games and entry rules pending.
+    Waiting list is live via Guest Relations and Discord.</p>
+    <button class="cta" data-hermes-send="Guest relations: put me on the Dubai 48H waiting list.">Join the waiting list</button>
+  </div>
+</section>
+
+<section>
+  <h2>Year-end events</h2>
+  <div class="cards">
+    <div class="card event">
+      <div class="when">26–28 Dec · Dubai, UAE</div>
+      <h3>🎮 Dubai 48H Gaming Weekend</h3>
+      <p>Sergio leads the gaming weekend. Scheduled windows, referees, partner showcases.</p>
+      <button class="cta" data-hermes-send="Guest relations: put me on the Dubai 48H waiting list.">Waiting list</button>
+    </div>
+    <div class="card event">
+      <div class="when">30 Dec · Kronendal</div>
+      <h3>🍿 Dubai Highlights Screening</h3>
+      <p>Meet Natalia — screening of Dubai highlights and introductions between gaming and business partners. Address and time to follow.</p>
+      <button class="cta" data-hermes-send="Guest relations: I want the Kronendal screening details — address and time.">Notify me</button>
+    </div>
+    <div class="card event">
+      <div class="when">31 Dec · Cape Town</div>
+      <h3>🥂 Year-End Gathering</h3>
+      <p>Partners together to review results and agree January follow-ups. Venue and time to follow.</p>
+      <button class="cta" data-hermes-send="Guest relations: I want the New Year gathering details — venue and time.">Notify me</button>
+    </div>
+    <div class="card event">
+      <div class="when">Date pending</div>
+      <h3>🥊 Cape Town Fight Night</h3>
+      <p>The proposed South Africa vs Russia showcase — boxing &amp; MMA with Natalia's promotion.</p>
+      <a class="cta" href="/studex-global-markets/fight-night/">Fight Night page</a>
+    </div>
+  </div>
 </section>
 
 <section>
@@ -63,77 +116,55 @@
 </section>
 
 <section>
-  <h2>Fight Events</h2>
-  <div class="cards">
-    <div class="card event">
-      <h3>🥊 Fight Night — Russia vs South Africa</h3>
-      <p>Her promotion's top Russian fighters vs South Africa's best — boxing &amp; MMA,
-      with Natalia's promotion. Date &amp; card drop on Discord first.</p>
-      <button class="cta" data-hermes-send="Guest relations: put me on the Fight Night list — Russia vs South Africa — and send me the Discord invite.">Join the fight list</button>
-    </div>
-    <div class="card">
-      <h3>🎮 RDGM Arena (Discord)</h3>
-      <p>Gaming tournaments, signups, leaderboards — same ecosystem, year-round.</p>
-      <button class="cta" data-hermes-send="Guest relations: how do I join the RDGM Arena Discord tournaments?">How to play</button>
-    </div>
-    <div class="card">
-      <h3>☕ Coffee Corridor</h3>
-      <p>UAE ↔ Africa ↔ Russia coffee trade. Partner inquiries route through Guest Relations.</p>
-      <button class="cta" data-hermes-send="Guest relations: I want a partner intro for the coffee corridor.">Partner intro</button>
-    </div>
-  </div>
-</section>
-
-<section>
   <h2>The House</h2>
   <table>
     <tr><th>Partner</th><th>Lane</th></tr>
-    <tr><td><b>Natalia</b></td><td>Russia side · Boxing &amp; MMA event + fighting promotion</td></tr>
-    <tr><td><b>Sergo</b></td><td>Head of UAE &amp; Middle East · coffee corridor</td></tr>
+    <tr><td><b>Natalia</b></td><td>Russia side · Boxing &amp; MMA promotion · Kronendal screening host</td></tr>
+    <tr><td><b>Sergio (Sergo)</b></td><td>Head of UAE &amp; Middle East · leads Dubai 48H · coffee corridor</td></tr>
     <tr><td><b>Chris Peralta</b></td><td>Co-founder, StudEx Wildlife · Africa Valley &amp; Silicon Valley</td></tr>
     <tr><td><b>Mr T (founder)</b></td><td>RDGM · StudEx D#VOP$ · deals</td></tr>
   </table>
 </section>
 
-<div class="foot">Africa Biz Dubai × Red Dragon Global Markets — STUDEX D#VOP$ · Guest Relations desk v0.1</div>
+<div class="foot">Africa Biz Dubai × Red Dragon Global Markets — STUDEX D#VOP$ · Guest Relations desk v0.2 · synced with the official year-end programme</div>
 
 <script>
 window.REPLIES = {
-  "welcome": `Welcome to Africa Biz Dubai 🐉\n\nI'm Guest Relations — your host for RDGM.\nWhat brings you in today: fight events, the gaming arena, coffee trade, or partner deals?`,
-  "default": `Logged with Guest Relations ✅\n\nI've noted your request and I'm on it. Someone from the RDGM desk follows up on Discord — STUDEX D#VOP$. For anything urgent, use the fight-list button below.`,
-  "Guest relations: put me on the Fight Night event list and send me the Discord invite.": `You're on the Fight Night list 🥊\n\nInvite: discord.gg/STUDEX-DVOPS (server: STUDEX D#VOP$)\nCard drops happen in #announcements — date TBA on Discord first.`,
-  "Guest relations: how do I join the RDGM Arena Discord tournaments?": `Easy three steps:\n\n1) Join STUDEX D#VOP$ on Discord\n2) Type /signup in #event-signups\n3) Show up on game day — brackets auto-build\n\nLeaderboard winners get seeds for the boxing/MMA event nights.`,
-  "Guest relations: I want a partner intro for the coffee corridor.": `Coffee corridor intro 🌍\n\nSergo runs the UAE & Middle East desk. Send your company profile here and Guest Relations routes it to him same-day.\nCurrent lanes open: UAE→Africa sourcing, Russia distribution, Dubai warehousing.`
+  "welcome": "Welcome to Africa Biz Dubai 🐉\n\nI'm Guest Relations — your host for RDGM.\nDubai 48H runs 26–28 December. Ask me about events, the Fight Night, coffee trade or partner deals.",
+  "default": "Logged with Guest Relations ✅\n\nYour request is with the RDGM desk — follow-ups land on Discord (STUDEX D#VOP$).",
+  "Guest relations: put me on the Dubai 48H waiting list.": "On the Dubai 48H waiting list ✅\n\nRegistration is officially closed, but waiting-list names go to the top — if a slot opens or doors reopen, you hear first via Discord (STUDEX D#VOP$).",
+  "Guest relations: I want the Kronendal screening details — address and time.": "Noted for 30 December ✅\n\nKronendal screening — Dubai highlights + partner introductions. Address and time drop soon; I'll flag you the moment they land.",
+  "Guest relations: I want the New Year gathering details — venue and time.": "Noted for 31 December ✅\n\nCape Town year-end gathering — venue and time to follow. Discord gets the drop first.",
+  "Guest relations: how do I join the RDGM Arena Discord tournaments?": "Three steps:\n\n1) Join STUDEX D#VOP$ on Discord\n2) Type /signup in #event-signups\n3) Show up on game day — brackets auto-build\n\n48H leaderboard winners get priority seeds at Fight Night.",
+  "Guest relations: I want a partner intro for the coffee corridor.": "Coffee corridor intro 🌍\n\nSergio runs the UAE & Middle East desk. Send your company profile and Guest Relations routes it same-day.\nOpen lanes: UAE→Africa sourcing, Russia distribution, Dubai warehousing."
 };
-window.SEED = [["welcome","You: (opened the page)","Guest Relations"]];
-
 function esc(s){return document.createElement('div').textContent=s, s;}
 function render(){
-  const t=document.getElementById('transcript'); t.innerHTML='';
-  (JSON.parse(localStorage.getItem('abdg_chat')||'null')||[]).forEach(([k,who,role])=>{
-    const d=document.createElement('div'); d.className='msg';
-    d.innerHTML='<div class="who">'+esc(role)+'</div>'+esc(k);
-    t.appendChild(d);
-  });
   const h=document.getElementById('greeting');
   h.innerHTML='<div class="who">Guest Relations</div>'+esc(REPLIES.welcome);
+  const t=document.getElementById('transcript'); t.innerHTML='';
+  (JSON.parse(localStorage.getItem('abdg_chat')||'null')||[]).forEach(([,txt,role])=>{
+    const d=document.createElement('div'); d.className='msg';
+    d.innerHTML='<div class="who">'+esc(role)+'</div>'+esc(txt);
+    t.appendChild(d);
+  });
   const q=document.getElementById('quick'); q.innerHTML='';
-  ["Fight Night list","Join the Arena","Coffee partner intro","Talk to a human"]
-    .map(s=>({btn:s,prompt:"Guest relations: "+s}))
+  ["Dubai 48H waiting list","Kronendal screening details","New Year gathering details","Coffee partner intro"]
+    .map(s=>({btn:s,prompt:"Guest relations: "+s+"."}))
     .forEach(o=>{const b=document.createElement('button');b.className='pill';b.dataset.hermesSend=o.prompt;b.textContent=o.btn;q.appendChild(b);});
 }
-function log(text,role){const a=JSON.parse(localStorage.getItem('abdg_chat')||'[]');a.push([text,'',role]);localStorage.setItem('abdg_chat',JSON.stringify(a));render();}
+function log(txt,role){const a=JSON.parse(localStorage.getItem('abdg_chat')||'[]');a.push([txt,'',role]);localStorage.setItem('abdg_chat',JSON.stringify(a));render();}
 function send(){
   const i=document.getElementById('q'); const v=i.value.trim(); if(!v)return; i.value='';
   log('You: '+v,'—');
   setTimeout(()=>{
-    const hit=Object.keys(REPLIES).find(k=>v.toLowerCase()===k.toLowerCase())
-      || Object.keys(REPLIES).find(k=>v.toLowerCase().includes(k.toLowerCase().split('.')[0].slice(0,18)));
+    const keys=Object.keys(REPLIES).filter(k=>k!=='welcome'&&k!=='default');
+    const hit=keys.find(k=>v.toLowerCase()===k.toLowerCase())
+      || keys.find(k=>v.toLowerCase().includes(k.toLowerCase().replace('guest relations: ','').replace('.','').slice(0,20)));
     log(REPLIES[hit]||REPLIES.default,'Guest Relations');
     try{window.hermes.send('Guest relations desk — visitor asked: '+v);}catch(e){}
   },400);
 }
-window.greet_render=render;
 render();
 </script>
 </body>
