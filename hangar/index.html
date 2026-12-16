@@ -23,6 +23,18 @@
  .task b{color:#e8e6e1}.task i{color:#6f6f76;font-style:normal;font-size:10px}
  #legend{bottom:14px;left:14px;color:#6f6f76;font-size:10px;line-height:1.6}
  #legend b{color:#c9c9ce}
+ 
+ .chatlog{display:flex;flex-direction:column;gap:6px;min-height:120px;max-height:180px;overflow:auto;padding:4px 0}
+ .msg{padding:8px 10px;border-radius:10px;background:#1a1a1f;font-size:12px;line-height:1.45;white-space:pre-line}
+ .msg.me{background:#26262e}
+ .msg .who{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8a8a90;margin-bottom:3px}
+ .chatin{display:flex;gap:6px;margin-top:10px}
+ .chatin input{flex:1;border:1px solid #3a3a40;background:#0d0d10;color:#e8e6e1;border-radius:8px;padding:9px 10px;font-size:12px}
+ .chatin button{background:#ffb000;color:#120b09;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer;font-size:11px}
+ .chatin button:hover{background:#ffc63d}
+ .envelope{margin-top:10px;border:1px dashed #4ade80;border-radius:8px;padding:8px;font-size:11px;color:#9fe8b8;white-space:pre-line}
+ .copyb{margin-top:6px;background:#10331f;color:#4ade80;border:0;border-radius:6px;padding:6px 12px;font-size:10px;cursor:pointer;letter-spacing:.08em}
+
  .kbd{display:inline-block;border:1px solid #3a3a40;border-radius:4px;padding:0 5px;color:#c9c9ce}
 </style></head><body>
 <div id="stage"></div>
@@ -104,14 +116,63 @@ const camYaw={a:0};
 addEventListener('mousemove',e=>{if(document.pointerLockElement){camYaw.a-=e.movementX*.0025;}else{mouseN.x=(e.clientX/innerWidth)*2-1;mouseN.y=-(e.clientY/innerHeight)*2+1;}});
 addEventListener('click',()=>{if(!document.pointerLockElement)document.getElementById('stage').requestPointerLock();});
 let near=null;
+// ---- brain chat per bay ----
+const INTAKE=[
+ {q:"1 · First — who are you? (name + company)",field:"identity"},
+ {q:"2 · What do you want to do with Studex? (one line)",field:"want"},
+ {q:"3 · How do you want to work with us? (trade / coffee or meat supply / your own mech / partnership)",field:"mode"}
+];
+let chat=null;
+function openBay(b){
+  chat={b,step:0,answers:[],log:[]};
+  const p=document.getElementById('panel');
+  p.innerHTML=`<h3>BAY ${b.id} · ${b.name}</h3>
+  <div class="row"><span class="k">Company</span><span>${b.co}</span></div>
+  <div class="row"><span class="k">Status</span><span class="tag ${b.st}">${ST[b.st]}</span></div>
+  <div class="row"><span class="k">Brain</span><span>${b.agent} · SOUL.md</span></div>
+  <div class="chatlog" id="clog"></div>
+  <div class="chatin" id="crow"><input id="cin" placeholder="Type your reply…"><button onclick="sendChat()">Send</button></div>
+  <p style="color:#6f6f76;font-size:10px">The mech's brain answers with a linked source. Intake receipts go to the RDGM desk — nothing is committed without founder approval.</p>`;
+  addMsg('brain', greet(b));
+  askNext();
+  setTimeout(()=>{const i=document.getElementById('cin');if(i)i.focus();},50);
+}
+function greet(b){
+  return `Soul online. I am the mech ${b.name} — ${b.co}. ${b.line}\n\nA short intake and I route your request to the ${'RDGM'} desk.`;
+}
+function addMsg(kind,text){
+  const d=document.createElement('div');d.className='msg'+(kind==='me'?' me':'');
+  d.innerHTML='<span class="who">'+(kind==='me'?'you':'brain')+'</span>'+text.replace(/</g,'(');
+  document.getElementById('clog').appendChild(d);
+  document.getElementById('clog').scrollTop=1e6;
+}
+function askNext(){
+  if(chat.step<INTAKE.length) addMsg('brain', INTAKE[chat.step].q);
+  else finish();
+}
+function finish(){
+  const b=chat.b;
+  const env=`MECH INTAKE — ${b.name} (BAY ${b.id})\nidentity: ${chat.answers[0]||'—'}\nwant: ${chat.answers[1]||'—'}\nmode: ${chat.answers[2]||'—'}\nstatus: DRAFT · awaiting founder approval\nrulebook: SOUL.md · date: ${new Date().toISOString().slice(0,10)}`;
+  addMsg('brain', `Intake complete, ${chat.answers[0]||'friend'} ✅\nHere is your envelope — the desk reviews it and comes back with the how-we-work plan:`);
+  const envDiv=document.createElement('div');envDiv.className='envelope';envDiv.textContent=env;
+  document.getElementById('clog').appendChild(envDiv);
+  const cp=document.createElement('button');cp.className='copyb';cp.textContent='COPY ENVELOPE';
+  cp.onclick=()=>{try{navigator.clipboard.writeText(env);}catch(e){}};
+  envDiv.appendChild(document.createElement('br'));envDiv.appendChild(cp);
+  document.getElementById('crow').innerHTML='<button onclick="openBay(chat.b)" style="width:100%">↺ Restart intake</button>';
+  try{window.hermes.send(`Client intake at Mech ${b.name} (BAY ${b.id}): ${env.replace(/\n/g,' | ')}`);}catch(e){}
+}
+function sendChat(){
+  const i=document.getElementById('cin');const v=i.value.trim();if(!v)return;i.value='';
+  addMsg('me',v);
+  if(chat.step<INTAKE.length){chat.answers[INTAKE[chat.step].field]=v;chat.step++;}
+  setTimeout(()=>{
+    if(chat.step<INTAKE.length){askNext();}
+    else finish();
+  },350);
+}
 addEventListener('keydown',e=>{player.keys[e.code]=true;
-  if(e.code==='KeyE'&&near){const p=document.getElementById('panel');p.style.display='block';const b=near.b;
-    p.innerHTML=`<h3>BAY ${b.id} · ${b.name}</h3>
-    <div class="row"><span class="k">Company</span><span>${b.co}</span></div>
-    <div class="row"><span class="k">Status</span><span class="tag ${b.st}">${ST[b.st]}</span></div>
-    <div class="row"><span class="k">Pilot</span><span>${b.pilot}</span></div>
-    <div class="row"><span class="k">Agent</span><span>${b.agent}</span></div><p>${b.line}</p>
-    <p style="color:#6f6f76">SOUL.md rulebook · receipts in the vault · no secrets beyond records.</p>`;}
+  if(e.code==='KeyE'&&near)openBay(near.b);
 });
 addEventListener('keyup',e=>{player.keys[e.code]=false;});
 // walking animation state
